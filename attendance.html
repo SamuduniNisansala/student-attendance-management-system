@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <div class="d-flex">
+            <nav class="bg-primary text-white vh-100" id="sidebar">
+                <div style="text-align: center;">
+                    <img style="width: 300px; height: 100px;" src="./assets/logo.png" alt="logo">
+                </div>
+                <ul class="nav flex-column px-3">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="index.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="students.html">Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="attendance.html">Mark Attendance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="reports.html">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="courses.html">Courses</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container-fluid p-4" id="main-content" 
+                style="
+                background-image: url('./assets/b4.jpg'); 
+                background-size: cover; 
+                background-position: center; 
+                height: 100vh; 
+                display: flex; 
+                flex-direction: column;"
+            >
+                <h1>Mark Attendance</h1>
+                <form id="attendanceForm">
+                    <div class="mb-3">
+                        <label for="courseSelect" class="form-label">Select Course</label>
+                        <select class="form-select" id="courseSelect" required>
+                            <option value="" selected disabled>Select a course</option>
+                            <option value="ICT">HNDIT</option>
+                            <option value="ICT">HNDA</option>
+                            <option value="ICT">HNDM</option>
+                            <option value="ICT">HNDTHM</option>
+                            <option value="ICT">HNDAG</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="attendanceDate" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="attendanceDate" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="studentList" class="form-label">Select Students</label>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Student Name</th>
+                                    <th>Present</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentList">
+                                <tr>
+                                    <td>1</td>
+                                    <td>AMP/IT/2023/F/0001</td>
+                                    <td>
+                                        <input class="form-check-input" type="checkbox" value="1" id="student1">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>AMP/THM/2023/F/0001</td>
+                                    <td>
+                                        <input class="form-check-input" type="checkbox" value="2" id="student2">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>AMP/THM/2023/F/0002</td>
+                                    <td>
+                                        <input class="form-check-input" type="checkbox" value="3" id="student3">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>AMP/AG/2023/F/0005</td>
+                                    <td>
+                                        <input class="form-check-input" type="checkbox" value="3" id="student3">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>AMP/IT/2024/F/0004</td>
+                                    <td>
+                                        <input class="form-check-input" type="checkbox" value="3" id="student3">
+                                    </td>
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit Attendance</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+            e.preventDefault();  
+            const course = document.getElementById('courseSelect').value;
+            const attendanceDate = document.getElementById('attendanceDate').value;
+
+            const studentList = document.querySelectorAll('#studentList .form-check-input');
+            const presentStudents = [];
+            studentList.forEach(student => {
+                if (student.checked) {
+                    presentStudents.push(student.closest('tr').children[1].textContent.trim());
+                }
+            });
+
+            alert(`Attendance for ${course} on ${attendanceDate} has been marked. Present students: ${presentStudents.join(', ')}`);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <div class="d-flex">
+            <nav class="bg-primary text-white vh-100" id="sidebar">
+                <div style="text-align: center;">
+                    <img style="width: 300px; height: 100px;" src="./assets/logo.png" alt="logo">
+                </div>
+                <ul class="nav flex-column px-3">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="index.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="students.html">Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="attendance.html">Mark Attendance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="reports.html">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="courses.html">Courses</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="container-fluid p-4" id="main-content" style="
+            background-image: url('./assets/b6.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column;">
+                <h1>Courses</h1>
+                <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addCourseModal">Add
+                    Course</button>
+                <table class="table table-bordered table-striped">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>#</th>
+                            <th>Course Name</th>
+                            <th>Registers Members</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courseList">
+                        <tr>
+                            <td>1</td>
+                            <td>HNDIT</td>
+                            <td>171 </td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="editCourse(1)">Edit</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCourse(this)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>HNDA</td>
+                            <td>158 </td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="editCourse(1)">Edit</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCourse(this)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+
+                            <td>3</td>
+                            <td>HNDM</td>
+                            <td>120 </td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="editCourse(1)">Edit</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCourse(this)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>HNDTHM</td>
+                            <td>137 </td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="editCourse(1)">Edit</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCourse(this)">Delete</button>
+                            </td>
+                        <tr>
+                            <td>5</td>
+                            <td>HNDAG</td>
+                            <td>97 </td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="editCourse(1)">Edit</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCourse(this)">Delete</button>
+                            </td>
+                        </tr>
+                       
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addCourseModal" tabindex="-1" aria-labelledby="addCourseModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addCourseModalLabel">Add Course</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addCourseForm">
+                        <div class="mb-3">
+                            <label for="courseName" class="form-label">Course Name</label>
+                            <input type="text" class="form-control" id="courseName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="courseDuration" class="form-label">Duration</label>
+                            <input type="text" class="form-control" id="courseDuration" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="addCourse()">Save Course</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editCourseModal" tabindex="-1" aria-labelledby="editCourseModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editCourseModalLabel">Edit Course</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editCourseForm">
+                        <div class="mb-3">
+                            <label for="editCourseName" class="form-label">Course Name</label>
+                            <input type="text" class="form-control" id="editCourseName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editCourseDuration" class="form-label">Duration</label>
+                            <input type="text" class="form-control" id="editCourseDuration" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="saveEditCourse()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/courses.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentEditingCourseRow = null;
+
+        function addCourse() {
+            const name = document.getElementById('courseName').value;
+            const duration = document.getElementById('courseDuration').value;
+
+            const table = document.getElementById('courseList');
+            const row = table.insertRow();
+            row.innerHTML = `
+        <td>${table.rows.length}</td>
+        <td>${name}</td>
+        <td>${duration}</td>
+        <td>
+            <button class="btn btn-warning btn-sm" onclick="editCourse(${table.rows.length})">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteCourse(this)">Delete</button>
+        </td>
+    `;
+
+            document.getElementById('addCourseForm').reset();
+            const modal = new bootstrap.Modal(document.getElementById('addCourseModal'));
+            modal.hide();
+        }
+
+        function editCourse(id) {
+            currentEditingCourseRow = id - 1;
+
+            const row = document.getElementById('courseList').rows[currentEditingCourseRow];
+            const name = row.cells[1].innerText;
+            const duration = row.cells[2].innerText;
+
+            document.getElementById('editCourseName').value = name;
+            document.getElementById('editCourseDuration').value = duration;
+
+            const modal = new bootstrap.Modal(document.getElementById('editCourseModal'));
+            modal.show();
+        }
+
+        function saveEditCourse() {
+            const name = document.getElementById('editCourseName').value;
+            const duration = document.getElementById('editCourseDuration').value;
+
+            const row = document.getElementById('courseList').rows[currentEditingCourseRow];
+            row.cells[1].innerText = name;
+            row.cells[2].innerText = duration;
+
+            const modal = new bootstrap.Modal(document.getElementById('editCourseModal'));
+            modal.hide();
+        }
+
+        function deleteCourse(button) {
+            const row = button.closest('tr');
+            row.remove();
+        }
+
+    </script>
+</body>
+
+</html>
